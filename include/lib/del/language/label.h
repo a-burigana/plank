@@ -38,8 +38,8 @@ namespace plank::del {
         label(const label&) = default;
         label& operator=(const label&) = default;
 
-        label(label&&) = default;
-        label& operator=(label&&) = default;
+        label(label&&) noexcept = default;
+        label& operator=(label&&) noexcept = default;
 
         ~label() = default;
 
@@ -53,6 +53,11 @@ namespace plank::del {
         bool operator> (const label &rhs) const;
         bool operator<=(const label &rhs) const;
         bool operator>=(const label &rhs) const;
+
+        label operator&(const label &rhs) const;
+        label operator|(const label &rhs) const;
+        label operator^(const label &rhs) const;
+        label operator-(const label &rhs) const;
     private:
         boost::dynamic_bitset<> m_bitset;
     };

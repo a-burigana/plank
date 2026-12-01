@@ -58,3 +58,19 @@ bool label::operator<=(const label &rhs) const {
 bool label::operator>=(const label &rhs) const {
     return m_bitset >= rhs.m_bitset;
 }
+
+label label::operator&(const label &rhs) const {
+    return label{this->m_bitset & rhs.m_bitset};
+}
+
+label label::operator|(const label &rhs) const {
+    return label{this->m_bitset | rhs.m_bitset};
+}
+
+label label::operator^(const label &rhs) const {
+    return label{this->m_bitset ^ rhs.m_bitset};
+}
+
+label label::operator-(const label &rhs) const {
+    return label{this->m_bitset - rhs.m_bitset};
+}
