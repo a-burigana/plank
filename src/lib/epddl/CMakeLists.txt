@@ -104,6 +104,7 @@ set(
     ../../../include/lib/epddl/grounder/actions/actions_grounder.h
     ../../../include/lib/epddl/grounder/grounder_helper.h
     ../../../include/lib/epddl/grounder/formulas/formulas_and_lists_grounder.h
+    ../../../include/lib/epddl/grounder/file_grounder.h
     ../../../include/lib/epddl/lexer/lexer.h
     ../../../include/lib/epddl/lexer/tokens/dictionary.h
     ../../../include/lib/epddl/lexer/tokens/token.h
@@ -215,7 +216,6 @@ set(
     ../../../include/lib/epddl/json-printer/facts_printer.h
     ../../../include/lib/epddl/json-printer/actions_printer.h
     ../../../include/lib/epddl/utils/spec_paths_loader.h
-        ../../../include/lib/epddl/grounder/file_grounder.h
 )
 
 # EPDDL library
