@@ -40,9 +40,8 @@ namespace plank::epddl::parser {
 
     class file_parser {
     public:
-
         static std::pair<ast::planning_specification, spec_error_managers>
-        parse_planning_specification(const specification_paths &spec_paths, bool silence_warnings = false) {
+        parse_planning_specification(const specification_paths &spec_paths, const bool silence_warnings = false) {
             const auto &[problem_path, domain_path, libraries_paths] = spec_paths;
 
             std::list<ast::act_type_library_ptr> libraries;

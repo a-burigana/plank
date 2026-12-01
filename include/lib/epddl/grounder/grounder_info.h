@@ -38,6 +38,8 @@ namespace plank::epddl::grounder {
         utils::label_storage_ptr label_storage;
         del::formula_storage_ptr formula_storage;
     };
+
+    using grounder_info_ptr = std::shared_ptr<grounder_info>;
 }
 
 #endif //PLANK_GROUNDER_INFO_H

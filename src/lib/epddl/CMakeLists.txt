@@ -215,6 +215,7 @@ set(
     ../../../include/lib/epddl/json-printer/facts_printer.h
     ../../../include/lib/epddl/json-printer/actions_printer.h
     ../../../include/lib/epddl/utils/spec_paths_loader.h
+        ../../../include/lib/epddl/grounder/file_grounder.h
 )
 
 # EPDDL library

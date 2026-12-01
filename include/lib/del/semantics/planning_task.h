@@ -35,6 +35,8 @@ namespace plank::del {
         action_deque actions;
         formula_ptr goal;
     };
+
+    using planning_task_ptr = std::shared_ptr<planning_task>;
 }
 
 #endif //PLANK_PLANNING_TASK_H
