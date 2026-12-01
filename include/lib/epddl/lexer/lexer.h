@@ -31,6 +31,7 @@
 #include <optional>
 #include <string>
 #include <type_traits>
+#include <utility>
 #include <variant>
 
 #include "tokens/token_types.h"
@@ -288,7 +289,7 @@ namespace plank::epddl {
         template<class stream_type>
         token_ptr scan_integer(stream_type &stream) {
             // Scanning regex [0-9]|[1-9][0-9]+
-            unsigned long t_row = m_input_row, t_col = m_input_col;
+            const unsigned long t_row = m_input_row, t_col = m_input_col;
             std::string lexeme;
 
             while (stream.good() and isdigit(peek_next_char(stream)))
@@ -308,7 +309,7 @@ namespace plank::epddl {
             }
 
             try {
-                std::stoul(lexeme);
+                 std::ignore = std::stoul(lexeme);
             } catch (const std::out_of_range &oor) {
                 // CASE (2)
                 err = make_token_ptr(special_token::error{}, t_row, t_col, lexeme);
@@ -316,16 +317,12 @@ namespace plank::epddl {
             }
 
             // An integer is syntactically valid iff it is not the case that it starts with '0' and its length is > 1
-            bool is_valid_integer = not(lexeme.at(0) == '0' and lexeme.length() > 1);
-
-            // A non-zero integer can not start with 0
-            if (is_valid_integer)
+            if (not (lexeme.at(0) == '0' and lexeme.length() > 1))
                 return make_token_ptr(ast_token::integer{}, t_row, t_col, std::move(lexeme));
-            else {
-                // CASE (3) If the integer is not syntactically valid, we throw an error
-                err = make_token_ptr(special_token::error{}, t_row, t_col, lexeme);
-                m_error_manager->throw_error(error_type::invalid_token, err, {"integer"});
-            }
+
+            // CASE (3) If the integer is not syntactically valid, we throw an error
+            err = make_token_ptr(special_token::error{}, t_row, t_col, lexeme);
+            m_error_manager->throw_error(error_type::invalid_token, err, {"integer"});
 
             return err;
         }
