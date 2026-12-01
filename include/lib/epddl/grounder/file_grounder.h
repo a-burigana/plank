@@ -29,6 +29,7 @@
 
 namespace plank::epddl::grounder {
     class file_grounder {
+    public:
         [[nodiscard]] static std::pair<del::planning_task_ptr, grounder_info_ptr>
         ground_planning_specification(
             const parser::specification_paths &spec_paths,
