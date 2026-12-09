@@ -114,23 +114,23 @@ ordered_json formulas_printer::build_formula_json_helper(const del::language_ptr
     return mod_json;
 }
 
-ordered_json formulas_printer::build_formula_json_helper(const del::language_ptr &language, const del::kw_box_formula &f) {
-    ordered_json mod_json;
-    mod_json["modality-name"] = "Kw.box";
-    mod_json["modality-index"] = formulas_printer::build_agent_set_json(language, f.get_mod_index());
-    mod_json["formula"] = formulas_printer::build_formula_json_helper(language, *f.get_formula());
-
-    return mod_json;
-}
-
-ordered_json formulas_printer::build_formula_json_helper(const del::language_ptr &language, const del::kw_diamond_formula &f) {
-    ordered_json mod_json;
-    mod_json["modality-name"] = "Kw.diamond";
-    mod_json["modality-index"] = formulas_printer::build_agent_set_json(language, f.get_mod_index());
-    mod_json["formula"] = formulas_printer::build_formula_json_helper(language, *f.get_formula());
-
-    return mod_json;
-}
+// ordered_json formulas_printer::build_formula_json_helper(const del::language_ptr &language, const del::kw_box_formula &f) {
+//     ordered_json mod_json;
+//     mod_json["modality-name"] = "Kw.box";
+//     mod_json["modality-index"] = formulas_printer::build_agent_set_json(language, f.get_mod_index());
+//     mod_json["formula"] = formulas_printer::build_formula_json_helper(language, *f.get_formula());
+//
+//     return mod_json;
+// }
+//
+// ordered_json formulas_printer::build_formula_json_helper(const del::language_ptr &language, const del::kw_diamond_formula &f) {
+//     ordered_json mod_json;
+//     mod_json["modality-name"] = "Kw.diamond";
+//     mod_json["modality-index"] = formulas_printer::build_agent_set_json(language, f.get_mod_index());
+//     mod_json["formula"] = formulas_printer::build_formula_json_helper(language, *f.get_formula());
+//
+//     return mod_json;
+// }
 
 ordered_json formulas_printer::build_formula_json_helper(const del::language_ptr &language, const del::c_box_formula &f) {
     ordered_json mod_json;

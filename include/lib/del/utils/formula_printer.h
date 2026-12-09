@@ -42,8 +42,8 @@ namespace plank::del::printer {
         [[nodiscard]] static std::string to_string(const del::imply_formula &f, const del::language_ptr &language, bool escape_html);
         [[nodiscard]] static std::string to_string(const del::box_formula &f, const del::language_ptr &language, bool escape_html);
         [[nodiscard]] static std::string to_string(const del::diamond_formula &f, const del::language_ptr &language, bool escape_html);
-        [[nodiscard]] static std::string to_string(const del::kw_box_formula &f, const del::language_ptr &language, bool escape_html);
-        [[nodiscard]] static std::string to_string(const del::kw_diamond_formula &f, const del::language_ptr &language, bool escape_html);
+        // [[nodiscard]] static std::string to_string(const del::kw_box_formula &f, const del::language_ptr &language, bool escape_html);
+        // [[nodiscard]] static std::string to_string(const del::kw_diamond_formula &f, const del::language_ptr &language, bool escape_html);
         [[nodiscard]] static std::string to_string(const del::c_box_formula &f, const del::language_ptr &language, bool escape_html);
         [[nodiscard]] static std::string to_string(const del::c_diamond_formula &f, const del::language_ptr &language, bool escape_html);
 

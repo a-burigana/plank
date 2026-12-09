@@ -91,33 +91,33 @@ bool model_checker::holds_in(const state_ptr &s, const world_id w, const diamond
     });
 }
 
-bool model_checker::holds_in(const state_ptr &s, const world_id w, const kw_box_formula &f) {
-    return std::all_of(f.get_mod_index().begin(), f.get_mod_index().end(), [&](const agent &ag) {
-        const auto &worlds = s->get_agent_possible_worlds(ag, w);
-        return
-            std::all_of(worlds.begin(), worlds.end(), [&](const world_id &v) {
-                return model_checker::holds_in(s, v, f.get_formula());
-            })
-            or
-            std::all_of(worlds.begin(), worlds.end(), [&](const world_id &v) {
-                return not model_checker::holds_in(s, v, f.get_formula());
-            });
-    });
-}
-
-bool model_checker::holds_in(const state_ptr &s, const world_id w, const kw_diamond_formula &f) {
-    return std::all_of(f.get_mod_index().begin(), f.get_mod_index().end(), [&](const agent &ag) {
-        const auto &worlds = s->get_agent_possible_worlds(ag, w);
-        return
-            std::any_of(worlds.begin(), worlds.end(), [&](const world_id &v) {
-                return model_checker::holds_in(s, v, f.get_formula());
-            })
-            and
-            std::any_of(worlds.begin(), worlds.end(), [&](const world_id &v) {
-                return not model_checker::holds_in(s, v, f.get_formula());
-            });
-    });
-}
+// bool model_checker::holds_in(const state_ptr &s, const world_id w, const kw_box_formula &f) {
+//     return std::all_of(f.get_mod_index().begin(), f.get_mod_index().end(), [&](const agent &ag) {
+//         const auto &worlds = s->get_agent_possible_worlds(ag, w);
+//         return
+//             std::all_of(worlds.begin(), worlds.end(), [&](const world_id &v) {
+//                 return model_checker::holds_in(s, v, f.get_formula());
+//             })
+//             or
+//             std::all_of(worlds.begin(), worlds.end(), [&](const world_id &v) {
+//                 return not model_checker::holds_in(s, v, f.get_formula());
+//             });
+//     });
+// }
+//
+// bool model_checker::holds_in(const state_ptr &s, const world_id w, const kw_diamond_formula &f) {
+//     return std::all_of(f.get_mod_index().begin(), f.get_mod_index().end(), [&](const agent &ag) {
+//         const auto &worlds = s->get_agent_possible_worlds(ag, w);
+//         return
+//             std::any_of(worlds.begin(), worlds.end(), [&](const world_id &v) {
+//                 return model_checker::holds_in(s, v, f.get_formula());
+//             })
+//             and
+//             std::any_of(worlds.begin(), worlds.end(), [&](const world_id &v) {
+//                 return not model_checker::holds_in(s, v, f.get_formula());
+//             });
+//     });
+// }
 
 bool model_checker::holds_in(const state_ptr &s, const world_id w, const c_box_formula &f) {
     const formula_ptr &f_ = f.get_formula();
@@ -224,13 +224,13 @@ bool model_checker::satisfies_prop_formula(const label &l, const diamond_formula
     return false;
 }
 
-bool model_checker::satisfies_prop_formula(const label &l, const kw_box_formula &f) {
-    return false;
-}
-
-bool model_checker::satisfies_prop_formula(const label &l, const kw_diamond_formula &f) {
-    return false;
-}
+// bool model_checker::satisfies_prop_formula(const label &l, const kw_box_formula &f) {
+//     return false;
+// }
+//
+// bool model_checker::satisfies_prop_formula(const label &l, const kw_diamond_formula &f) {
+//     return false;
+// }
 
 bool model_checker::satisfies_prop_formula(const label &l, const c_box_formula &f) {
     return false;

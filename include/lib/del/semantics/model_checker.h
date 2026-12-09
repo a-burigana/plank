@@ -45,8 +45,8 @@ namespace plank::del {
         static bool holds_in(const state_ptr &s, world_id w, const imply_formula &f);
         static bool holds_in(const state_ptr &s, world_id w, const box_formula &f);
         static bool holds_in(const state_ptr &s, world_id w, const diamond_formula &f);
-        static bool holds_in(const state_ptr &s, world_id w, const kw_box_formula &f);
-        static bool holds_in(const state_ptr &s, world_id w, const kw_diamond_formula &f);
+        // static bool holds_in(const state_ptr &s, world_id w, const kw_box_formula &f);
+        // static bool holds_in(const state_ptr &s, world_id w, const kw_diamond_formula &f);
         static bool holds_in(const state_ptr &s, world_id w, const c_box_formula &f);
         static bool holds_in(const state_ptr &s, world_id w, const c_diamond_formula &f);
 
@@ -59,8 +59,8 @@ namespace plank::del {
         static bool satisfies_prop_formula(const label &l, const imply_formula &f);
         static bool satisfies_prop_formula(const label &l, const box_formula &f);
         static bool satisfies_prop_formula(const label &l, const diamond_formula &f);
-        static bool satisfies_prop_formula(const label &l, const kw_box_formula &f);
-        static bool satisfies_prop_formula(const label &l, const kw_diamond_formula &f);
+        // static bool satisfies_prop_formula(const label &l, const kw_box_formula &f);
+        // static bool satisfies_prop_formula(const label &l, const kw_diamond_formula &f);
         static bool satisfies_prop_formula(const label &l, const c_box_formula &f);
         static bool satisfies_prop_formula(const label &l, const c_diamond_formula &f);
 

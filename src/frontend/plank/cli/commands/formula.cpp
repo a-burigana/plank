@@ -28,6 +28,7 @@
 #include "../../../../../include/lib/epddl/grounder/formulas/formulas_and_lists_grounder.h"
 #include <memory>
 #include <string>
+#include <epddl/grounder/string_grounder.h>
 
 #define CLI_VAR_CHAR '$'
 
@@ -170,20 +171,21 @@ plank::exit_code formula::add(std::ostream &out, cli_data &data, const std::stri
         try {
             out << "Grounding formula..." << std::flush;
 
-            std::string expanded_formula = formula::expand_cli_variables(out, data, formula);
+            const std::string expanded_formula = formula::expand_cli_variables(out, data, formula);
 
             if (expanded_formula.empty())
                 return plank::exit_code::cli_cmd_error;
 
-            error_manager_ptr err_manager = std::make_shared<epddl::error_manager>(true);
-
-            parser_helper helper{expanded_formula, err_manager, false};
-            const ast::formula_ptr f = formulas_parser::parse_formula(helper, formula_type::cli_user_formula);
-
-            type_checker::formulas_and_lists_type_checker::check_formula(
-                    f, current_task_data.get_info().context, err_manager);
-            del::formula_id f_ground_id = grounder::formulas_and_lists_grounder::build_formula(
-                    f, current_task_data.get_info());
+            const del::formula_id f_ground_id = grounder::string_grounder::ground_formula(expanded_formula, current_task_data.get_info());
+            // error_manager_ptr err_manager = std::make_shared<epddl::error_manager>(true);
+            //
+            // parser_helper helper{expanded_formula, err_manager, false};
+            // const ast::formula_ptr f = formulas_parser::parse_formula(helper, formula_type::cli_user_formula);
+            //
+            // type_checker::formulas_and_lists_type_checker::check_formula(
+            //         f, current_task_data.get_info().context, err_manager);
+            // del::formula_id f_ground_id = grounder::formulas_and_lists_grounder::build_formula(
+            //         f, current_task_data.get_info());
 
             out << "done." << std::endl;
             current_task_data.add_formula(

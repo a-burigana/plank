@@ -123,25 +123,25 @@ diamond_formula::diamond_formula(agent_set ags, const formula_id f_id, const for
     m_size = 1 + formulas_utils::get_size(m_f);
 }
 
-kw_box_formula::kw_box_formula(agent_set ags, const formula_id f_id, const formula_storage_ptr &storage) :
-        m_ags{std::move(ags)},
-        m_f_id{f_id} {
-    m_f = storage->get(m_f_id);
-
-    m_type = formula_type::kw_box_formula;
-    m_modal_depth = 1 + formulas_utils::get_modal_depth(m_f);
-    m_size = 1 + formulas_utils::get_size(m_f);
-}
-
-kw_diamond_formula::kw_diamond_formula(agent_set ags, const formula_id f_id, const formula_storage_ptr &storage) :
-        m_ags{std::move(ags)},
-        m_f_id{f_id} {
-    m_f = storage->get(m_f_id);
-
-    m_type = formula_type::kw_diamond_formula;
-    m_modal_depth = 1 + formulas_utils::get_modal_depth(m_f);
-    m_size = 1 + formulas_utils::get_size(m_f);
-}
+// kw_box_formula::kw_box_formula(agent_set ags, const formula_id f_id, const formula_storage_ptr &storage) :
+//         m_ags{std::move(ags)},
+//         m_f_id{f_id} {
+//     m_f = storage->get(m_f_id);
+//
+//     m_type = formula_type::kw_box_formula;
+//     m_modal_depth = 1 + formulas_utils::get_modal_depth(m_f);
+//     m_size = 1 + formulas_utils::get_size(m_f);
+// }
+//
+// kw_diamond_formula::kw_diamond_formula(agent_set ags, const formula_id f_id, const formula_storage_ptr &storage) :
+//         m_ags{std::move(ags)},
+//         m_f_id{f_id} {
+//     m_f = storage->get(m_f_id);
+//
+//     m_type = formula_type::kw_diamond_formula;
+//     m_modal_depth = 1 + formulas_utils::get_modal_depth(m_f);
+//     m_size = 1 + formulas_utils::get_size(m_f);
+// }
 
 c_box_formula::c_box_formula(agent_set ags, const formula_id f_id, const formula_storage_ptr &storage) :
         m_ags{std::move(ags)},
@@ -269,13 +269,13 @@ agent_set formulas_utils::get_mod_index(const diamond_formula &f) {
     return f.get_mod_index();
 }
 
-agent_set formulas_utils::get_mod_index(const kw_box_formula &f) {
-    return f.get_mod_index();
-}
-
-agent_set formulas_utils::get_mod_index(const kw_diamond_formula &f) {
-    return f.get_mod_index();
-}
+// agent_set formulas_utils::get_mod_index(const kw_box_formula &f) {
+//     return f.get_mod_index();
+// }
+//
+// agent_set formulas_utils::get_mod_index(const kw_diamond_formula &f) {
+//     return f.get_mod_index();
+// }
 
 agent_set formulas_utils::get_mod_index(const c_box_formula &f) {
     return f.get_mod_index();
@@ -322,13 +322,13 @@ formula_id_deque formulas_utils::get_sub_formulas(const diamond_formula &f) {
     return formula_id_deque{f.get_formula_id()};
 }
 
-formula_id_deque formulas_utils::get_sub_formulas(const kw_box_formula &f) {
-    return formula_id_deque{f.get_formula_id()};
-}
-
-formula_id_deque formulas_utils::get_sub_formulas(const kw_diamond_formula &f) {
-    return formula_id_deque{f.get_formula_id()};
-}
+// formula_id_deque formulas_utils::get_sub_formulas(const kw_box_formula &f) {
+//     return formula_id_deque{f.get_formula_id()};
+// }
+//
+// formula_id_deque formulas_utils::get_sub_formulas(const kw_diamond_formula &f) {
+//     return formula_id_deque{f.get_formula_id()};
+// }
 
 formula_id_deque formulas_utils::get_sub_formulas(const c_box_formula &f) {
     return formula_id_deque{f.get_formula_id()};

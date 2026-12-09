@@ -39,7 +39,7 @@ del::formula_id formulas_and_lists_grounder::build_goal(const planning_specifica
                     std::get<ast::goal_decl_ptr>(item)->get_goal(), info));
 
     return fs_ids.size() == 1
-        ? std::move(fs_ids.front())
+        ? fs_ids.front()
         : info.formula_storage->emplace(del::and_formula(std::move(fs_ids), info.formula_storage));
 }
 
@@ -122,19 +122,44 @@ del::formula_id formulas_and_lists_grounder::build_formula(const ast::exists_for
 }
 
 del::formula_id formulas_and_lists_grounder::build_formula(const ast::box_formula_ptr &f, grounder_info &info) {
-    del::agent_set group = formulas_and_lists_grounder::build_agent_group(
-            f->get_modality()->get_modality_index(), info);
-    del::formula_id f_id = formulas_and_lists_grounder::build_formula(f->get_formula(), info);
+    del::agent_set group = build_agent_group(f->get_modality()->get_modality_index(), info);
+    const del::formula_id f_id = build_formula(f->get_formula(), info);
 
     if (not f->get_modality()->get_modality_name().has_value())
+        return info.formula_storage->emplace(del::box_formula(
+            std::move(group), f_id, info.formula_storage));
+
+    if ((*f->get_modality()->get_modality_name())->get_token().get_lexeme() == modality_token::kw::lexeme) {
+        const del::formula_id not_f_id = info.formula_storage->emplace(
+            del::not_formula(
+                f_id,
+                info.formula_storage));
+
+        const del::formula_id box_f_id = info.formula_storage->emplace(
+            del::box_formula(
+                group,
+                f_id,
+                info.formula_storage));
+
+        const del::formula_id box_not_f_id = info.formula_storage->emplace(
+            del::box_formula(
+                group,
+                not_f_id,
+                info.formula_storage));
+
         return info.formula_storage->emplace(
-            del::box_formula(std::move(group), std::move(f_id), info.formula_storage));
-    else if ((*f->get_modality()->get_modality_name())->get_token().get_lexeme() == "Kw.")
-        return info.formula_storage->emplace(
-            del::kw_box_formula(std::move(group), std::move(f_id), info.formula_storage));
-    else if ((*f->get_modality()->get_modality_name())->get_token().get_lexeme() == "C.")
-        return info.formula_storage->emplace(
-            del::c_box_formula(std::move(group), std::move(f_id), info.formula_storage));
+            del::or_formula(
+                del::formula_id_deque{box_f_id, box_not_f_id},
+                info.formula_storage));
+
+        // return info.formula_storage->emplace(del::kw_box_formula(
+        //     std::move(group), f_id, info.formula_storage));
+    }
+
+
+    if ((*f->get_modality()->get_modality_name())->get_token().get_lexeme() == modality_token::ck::lexeme)
+        return info.formula_storage->emplace(del::c_box_formula(
+            std::move(group), f_id, info.formula_storage));
 
     return info.formula_storage->emplace(del::false_formula());
 }
@@ -142,17 +167,43 @@ del::formula_id formulas_and_lists_grounder::build_formula(const ast::box_formul
 del::formula_id formulas_and_lists_grounder::build_formula(const ast::diamond_formula_ptr &f, grounder_info &info) {
     del::agent_set group = formulas_and_lists_grounder::build_agent_group(
             f->get_modality()->get_modality_index(), info);
-    del::formula_id f_id = formulas_and_lists_grounder::build_formula(f->get_formula(), info);
+    const del::formula_id f_id = formulas_and_lists_grounder::build_formula(f->get_formula(), info);
 
     if (not f->get_modality()->get_modality_name().has_value())
         return info.formula_storage->emplace(del::diamond_formula(
-            std::move(group), std::move(f_id), info.formula_storage));
-    else if ((*f->get_modality()->get_modality_name())->get_token().get_lexeme() == "Kw.")
-        return info.formula_storage->emplace(del::kw_diamond_formula(
-            std::move(group), std::move(f_id), info.formula_storage));
-    else if ((*f->get_modality()->get_modality_name())->get_token().get_lexeme() == "C.")
+            std::move(group), f_id, info.formula_storage));
+
+    if ((*f->get_modality()->get_modality_name())->get_token().get_lexeme() == modality_token::kw::lexeme) {
+        const del::formula_id not_f_id = info.formula_storage->emplace(
+            del::not_formula(
+                f_id,
+                info.formula_storage));
+
+        const del::formula_id dia_f_id = info.formula_storage->emplace(
+            del::diamond_formula(
+                group,
+                f_id,
+                info.formula_storage));
+
+        const del::formula_id dia_not_f_id = info.formula_storage->emplace(
+            del::diamond_formula(
+                group,
+                not_f_id,
+                info.formula_storage));
+
+        return info.formula_storage->emplace(
+            del::and_formula(
+                del::formula_id_deque{dia_f_id, dia_not_f_id},
+                info.formula_storage));
+
+        // return info.formula_storage->emplace(del::kw_diamond_formula(
+        //     std::move(group), f_id, info.formula_storage));
+    }
+
+    if ((*f->get_modality()->get_modality_name())->get_token().get_lexeme() == modality_token::ck::lexeme)
+
         return info.formula_storage->emplace(del::c_diamond_formula(
-            std::move(group), std::move(f_id), info.formula_storage));
+            std::move(group), f_id, info.formula_storage));
 
     return info.formula_storage->emplace(del::false_formula());
 }

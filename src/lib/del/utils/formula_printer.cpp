@@ -80,17 +80,17 @@ std::string formula_printer::to_string(const diamond_formula &f, const language_
         formula_printer::to_string(f.get_formula(), language, escape_html) + ")";
 }
 
-std::string formula_printer::to_string(const kw_box_formula &f, const language_ptr &language, bool escape_html) {
-    return "([Kw. " + formula_printer::to_string(f.get_mod_index(), language) + "] " +
-        formula_printer::to_string(f.get_formula(), language, escape_html) + ")";
-}
-
-std::string formula_printer::to_string(const kw_diamond_formula &f, const language_ptr &language, bool escape_html) {
-    const std::string lt_str = escape_html ? "&lt;" : "<";
-    const std::string gt_str = escape_html ? "&gt;" : ">";
-    return "(" + lt_str + "Kw. " + formula_printer::to_string(f.get_mod_index(), language) + gt_str + " " +
-        formula_printer::to_string(f.get_formula(), language, escape_html) + ")";
-}
+// std::string formula_printer::to_string(const kw_box_formula &f, const language_ptr &language, bool escape_html) {
+//     return "([Kw. " + formula_printer::to_string(f.get_mod_index(), language) + "] " +
+//         formula_printer::to_string(f.get_formula(), language, escape_html) + ")";
+// }
+//
+// std::string formula_printer::to_string(const kw_diamond_formula &f, const language_ptr &language, bool escape_html) {
+//     const std::string lt_str = escape_html ? "&lt;" : "<";
+//     const std::string gt_str = escape_html ? "&gt;" : ">";
+//     return "(" + lt_str + "Kw. " + formula_printer::to_string(f.get_mod_index(), language) + gt_str + " " +
+//         formula_printer::to_string(f.get_formula(), language, escape_html) + ")";
+// }
 
 std::string formula_printer::to_string(const c_box_formula &f, const language_ptr &language, bool escape_html) {
     return "([C. " + formula_printer::to_string(f.get_mod_index(), language) + "] " +

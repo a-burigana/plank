@@ -45,8 +45,8 @@ namespace plank::printer {
         static ordered_json build_formula_json_helper(const del::language_ptr &language, const del::imply_formula &f);
         static ordered_json build_formula_json_helper(const del::language_ptr &language, const del::box_formula &f);
         static ordered_json build_formula_json_helper(const del::language_ptr &language, const del::diamond_formula &f);
-        static ordered_json build_formula_json_helper(const del::language_ptr &language, const del::kw_box_formula &f);
-        static ordered_json build_formula_json_helper(const del::language_ptr &language, const del::kw_diamond_formula &f);
+        // static ordered_json build_formula_json_helper(const del::language_ptr &language, const del::kw_box_formula &f);
+        // static ordered_json build_formula_json_helper(const del::language_ptr &language, const del::kw_diamond_formula &f);
         static ordered_json build_formula_json_helper(const del::language_ptr &language, const del::c_box_formula &f);
         static ordered_json build_formula_json_helper(const del::language_ptr &language, const del::c_diamond_formula &f);
 
