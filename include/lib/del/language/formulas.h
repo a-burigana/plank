@@ -599,11 +599,16 @@ namespace plank::del {
         [[nodiscard]] static unsigned long get_size(const formula_ptr &f);
         [[nodiscard]] static formula_type get_type(const formula_ptr &f);
 
+        [[nodiscard]] static bool is_propositional_formula_type(const formula_ptr &f);
+        [[nodiscard]] static bool is_modal_formula_type(const formula_ptr &f);
+
         [[nodiscard]] static bool are_equal(const formula_ptr &f1, const formula_ptr &f2);
         [[nodiscard]] static bool are_equal(const formula_deque &fs1, const formula_deque &fs2);
         [[nodiscard]] static bool covers(const formula_deque &fs1, const formula_deque &fs2);
 
         [[nodiscard]] static agent_set get_mod_index(const formula_ptr &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const formula_ptr &f);
+
 
     private:
         [[nodiscard]] static agent_set get_mod_index(const true_formula &f);
@@ -619,6 +624,20 @@ namespace plank::del {
         [[nodiscard]] static agent_set get_mod_index(const kw_diamond_formula &f);
         [[nodiscard]] static agent_set get_mod_index(const c_box_formula &f);
         [[nodiscard]] static agent_set get_mod_index(const c_diamond_formula &f);
+
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const true_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const false_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const atom_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const not_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const and_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const or_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const imply_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const box_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const diamond_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const kw_box_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const kw_diamond_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const c_box_formula &f);
+        [[nodiscard]] static formula_id_deque get_sub_formulas(const c_diamond_formula &f);
     };
 }
 
