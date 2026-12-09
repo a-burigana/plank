@@ -596,6 +596,8 @@ namespace plank::del {
     class formulas_utils {
     public:
         [[nodiscard]] static unsigned long get_modal_depth(const formula_ptr &f);
+        [[nodiscard]] static bool is_propositional(const formula_ptr &f);
+
         [[nodiscard]] static unsigned long get_size(const formula_ptr &f);
         [[nodiscard]] static formula_type get_type(const formula_ptr &f);
 

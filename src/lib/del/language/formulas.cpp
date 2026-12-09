@@ -168,6 +168,10 @@ unsigned long formulas_utils::get_modal_depth(const formula_ptr &f) {
     return std::visit([&](auto &&arg) -> unsigned long { return arg.get_modal_depth(); }, *f);
 }
 
+bool formulas_utils::is_propositional(const formula_ptr &f) {
+    return std::visit([&](auto &&arg) -> unsigned long { return arg.is_propositional(); }, *f);
+}
+
 unsigned long formulas_utils::get_size(const formula_ptr &f) {
     return std::visit([&](auto &&arg) -> unsigned long { return arg.get_size(); }, *f);
 }
