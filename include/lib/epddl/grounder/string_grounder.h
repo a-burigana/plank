@@ -27,8 +27,11 @@
 #include <del/language/formulas.h>
 #include <epddl/grounder/grounder_info.h>
 #include <epddl/grounder/formulas/formulas_and_lists_grounder.h>
+#include <epddl/grounder/initial_state/explicit_initial_state_grounder.h>
 #include <epddl/parser/common/formulas_parser.h>
+#include <epddl/parser/problems/init/explicit_initial_state_parser.h>
 #include <epddl/type-checker/common/formulas_and_lists_type_checker.h>
+#include <epddl/type-checker/problems/initial_states_type_checker.h>
 
 namespace plank::epddl::grounder {
     class string_grounder {
@@ -43,6 +46,19 @@ namespace plank::epddl::grounder {
             const ast::formula_ptr f = parser::formulas_parser::parse_formula(helper, parser::formula_type::cli_user_formula);
             type_checker::formulas_and_lists_type_checker::check_formula(f, info.context, error_manager);
             return grounder::formulas_and_lists_grounder::build_formula(f, info);
+        }
+
+        static del::state_ptr ground_state(
+            const std::string &s_str,
+            grounder_info &info
+        ) {
+            auto error_manager = std::make_shared<epddl::error_manager>(true);
+            parser::parser_helper helper(s_str, error_manager, false);
+
+            const ast::explicit_initial_state_ptr s = parser::explicit_initial_state_parser::parse(helper);
+            type_checker::initial_states_type_checker::check_state(s, info.context, error_manager);
+
+            return grounder::explicit_initial_state_grounder::build_initial_state(s, info);
         }
     };
 }
