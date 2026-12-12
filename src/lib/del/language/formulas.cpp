@@ -56,16 +56,20 @@ not_formula::not_formula(const formula_id f_id, const formula_storage_ptr &stora
 
 and_formula::and_formula(formula_id_deque fs_ids, const formula_storage_ptr &storage) :
         m_fs_ids{std::move(fs_ids)} {
+    std::sort(m_fs_ids.begin(), m_fs_ids.end());
+
     for (const formula_id &f_id : m_fs_ids)
         m_fs.emplace_back(storage->get(f_id));
 
     m_type = formula_type::and_formula;
 
-    auto comp = [](const formula_ptr &f1, const formula_ptr &f2) {
+    auto comp = [] (const formula_ptr &f1, const formula_ptr &f2) {
         return formulas_utils::get_modal_depth(f1) < formulas_utils::get_modal_depth(f2);
     };
 
-    m_modal_depth = m_fs.empty() ? 0 : formulas_utils::get_modal_depth(
+    m_modal_depth = m_fs.empty()
+        ? 0
+        : formulas_utils::get_modal_depth(
             *std::max_element(m_fs.begin(), m_fs.end(), comp));
     m_size = 1;
 
@@ -75,17 +79,21 @@ and_formula::and_formula(formula_id_deque fs_ids, const formula_storage_ptr &sto
 
 or_formula::or_formula(formula_id_deque fs_ids, const formula_storage_ptr &storage) :
         m_fs_ids{std::move(fs_ids)} {
+    std::sort(m_fs_ids.begin(), m_fs_ids.end());
+
     for (const formula_id &f_id : m_fs_ids)
         m_fs.emplace_back(storage->get(f_id));
 
     m_type = formula_type::or_formula;
 
-    auto comp = [](const formula_ptr &f1, const formula_ptr &f2) {
+    auto comp = [] (const formula_ptr &f1, const formula_ptr &f2) {
         return formulas_utils::get_modal_depth(f1) < formulas_utils::get_modal_depth(f2);
     };
 
-    m_modal_depth = m_fs.empty() ? 0 : formulas_utils::get_modal_depth(
-        *std::max_element(m_fs.begin(), m_fs.end(), comp));
+    m_modal_depth = m_fs.empty()
+        ? 0
+        : formulas_utils::get_modal_depth(
+            *std::max_element(m_fs.begin(), m_fs.end(), comp));
     m_size = 1;
 
     for (const formula_ptr &f : m_fs)

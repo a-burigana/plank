@@ -89,8 +89,6 @@ del::formula_id formulas_and_lists_grounder::build_formula(const ast::and_formul
     for (const ast::formula_ptr &f_ : f->get_formulas())
         fs_ids.emplace_back(formulas_and_lists_grounder::build_formula(f_, info));
 
-    std::sort(fs_ids.begin(), fs_ids.end());
-
     return info.formula_storage->emplace(del::and_formula(std::move(fs_ids), info.formula_storage));
 }
 
@@ -99,8 +97,6 @@ del::formula_id formulas_and_lists_grounder::build_formula(const ast::or_formula
 
     for (const ast::formula_ptr &f_ : f->get_formulas())
         fs_ids.emplace_back(formulas_and_lists_grounder::build_formula(f_, info));
-
-    std::sort(fs_ids.begin(), fs_ids.end());
 
     return info.formula_storage->emplace(del::or_formula(std::move(fs_ids), info.formula_storage));
 }
